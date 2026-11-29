@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "url": "https://campusfest-growth-lab.vercel.app",
+  "checkedAt": "2026-11-29T23:11:23.106Z",
+  "checks": [
+    "Reviewer authentication protects page, API and original workbook",
+    "Hosted baseline reconciles and the task saved before redeployment persists",
+    "Historical cutoff, Excel row provenance and unchanged workbook verified",
+    "Saved source edits recalculate metrics and restore correctly; invalid writes rejected",
+    "Desktop dashboard and browser-driven scenario editing work; original plan restored",
+    "Live Gemini uses performance evidence and drafts a task without executing it",
+    "Browser confirmation saves one task across reload; duplicate confirmation rejected; QA task completed",
+    "Gemini follow-up retains context and acknowledges unavailable age data; chat persists",
+    "Mobile layout has no horizontal overflow and the browser reports no runtime exceptions"
+  ],
+  "conversations": [
+    {
+      "question": "At 20 April 2025 compare Paid Social (C02) and College Partnerships (C04), including verified visitors and cost per verified visitor. Use the performance tool to check. Then draft ONE task titled \"Review Paid Social arrival efficiency\", campaign C02, owner Sumit Dutiyachand, due 2026-12-07. Do not execute it.",
+      "answer": "As of the 20 April 2025 snapshot, here is the comparison between Paid Social (C02) and College Partnerships (C04):\n\n| Metric | Paid Social (C02) | College Partnerships (C04) |\n| :--- | :--- | :--- |\n| **Verified Visitors (Attendees)** | 340 | 385 |\n| **Cost per Verified Visitor (CPVA)** | ₹273.53 | ₹80.52 |\n| **Show-up Rate** | 50.00% | 85.56% |\n\n**Observation:** While Paid Social generated more registrations (680 vs 450), it resulted in fewer verified attendees and a significantly higher cost per verified visitor compared to College Partnerships.\n\nI have drafted the requested task for your review:\n\n*   **Title:** Review Paid Social arrival efficiency\n*   **Campaign:** C02\n*   **Owner:** Sumit Dutiyachand\n*   **Due Date:** 2026-12-07\n*   **Reason:** Paid Social (C02) shows a significantly lower show-up rate (50%) and higher cost per verified attendee (₹273.53) compared to College Partnerships (C04), which has an 85.56% show-up rate and a cost of ₹80.52 per verified attendee. This review is needed to investigate the efficiency gap.",
+      "tools": [
+        {
+          "tool": "performance",
+          "args": {
+            "date": "2025-04-20"
+          }
+        },
+        {
+          "tool": "propose_task",
+          "args": {
+            "title": "Review Paid Social arrival efficiency",
+            "campaignId": "C02",
+            "owner": "Sumit Dutiyachand",
+            "due": "2026-12-07",
+            "reason": "Paid Social (C02) shows a significantly lower show-up rate (50%) and higher cost per verified attendee (₹273.53) compared to College Partnerships (C04), which has an 85.56% show-up rate and a cost of ₹80.52 per verified attendee. This review is needed to investigate the efficiency gap."
+          }
+        }
+      ],
+      "proposalId": "proposal:8819a236-3dc7-4955-85ff-1b89fffebb39"
+    },
+    {
+      "question": "What is the age breakdown for those two campaigns?",
+      "answer": "I cannot provide an age breakdown for these campaigns. My current data snapshot does not include demographic information such as age, gender, or college affiliation for the individuals identified, registered, or in attendance.",
+      "tools": []
+    }
+  ],
+  "completedAt": "2026-11-29T23:11:53.632Z",
+  "checkedDateLocal": "30 November 2026 (Asia/Kolkata)",
+  "applicationCommit": "94c5dbe46095abf80698f36e13d5b87f551350cf",
+  "deploymentId": "dpl_E42SoSkxaQBe33Mug3dyqKNBw6L1",
+  "database": {
+    "provider": "Turso",
+    "plan": "Starter",
+    "region": "bom1",
+    "environment": "production"
+  }
+}

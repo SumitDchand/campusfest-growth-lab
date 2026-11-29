@@ -2,6 +2,18 @@
 
 Prepared for Sumit Dutiyachand. Use the `growth-center-vercel` directory as the repository root. Do not upload its parent assignment directory, `.env.local`, `.local`, `.review`, or `node_modules`.
 
+## Published deployment
+
+- Application: https://campusfest-growth-lab.vercel.app
+- GitHub: https://github.com/SumitDchand/campusfest-growth-lab (private, branch `main`)
+- Vercel project: `sumitdchands-projects/campusfest-growth-lab`, Next.js on Node 22.x, Mumbai functions, Hobby plan.
+- Database: `campusfest-growth-lab-db`, Turso Starter ($0/month at provisioning), Mumbai. Connected to Production only; previews require their own database and environment configuration.
+- The GitHub repository is connected to Vercel. A push to `main` triggered and successfully completed a production deployment.
+- The production URL uses the application's reviewer password. Generated preview/deployment URLs retain Vercel Authentication.
+- Hosted dashboard, data updates, Gemini, explicit task confirmation, mobile layout and persistence across redeployment were verified on 30 November 2026. See [verification](verification.md).
+
+The existing reviewer password is the `APP_ACCESS_PASSWORD` value in the owner's ignored local `.env.local`. Share it privately with evaluators and grant access to the private GitHub repository. API keys and database tokens are not reviewer credentials. No paid plan or automatic paid AI fallback was enabled.
+
 ## 1. GitHub
 
 Create a private repository named `campusfest-growth-lab` and push this directory. The repository includes the latest three-slide strategy under `submission/Attendee_Growth_Strategy.pdf`, the unchanged workbook, source, tests, and documentation. The `.gitignore` excludes local credentials and databases. The default branch is `main`.

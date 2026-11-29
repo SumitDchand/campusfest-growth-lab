@@ -1,6 +1,10 @@
 # CampusFest Growth Lab
 
-RISA Growth APM assignment, **Challenge A: Attendee Growth**. Prepared by **Sumit Dutiyachand** (name confirmed).
+RISA Growth APM assignment, **Challenge A: Attendee Growth**. Prepared by **Sumit Dutiyachand**.
+
+**Live application:** https://campusfest-growth-lab.vercel.app · **Source:** https://github.com/SumitDchand/campusfest-growth-lab
+
+Reviewer username: **reviewer**. The password is shared privately. The GitHub repository is private; evaluators need repository access separately. Hosted verification completed on 30 November 2026; results and real Gemini responses are recorded in [the verification report](docs/verification.md).
 
 This repository is the **GitHub / Vercel version**: standard Next.js, a persistent Turso database, and a Gemini analyst using current application data. The original Cloudflare/Sites checkout is separate.
 
@@ -167,4 +171,4 @@ Confirmation uses a separate validated endpoint. It writes a deterministic task 
 
 ## Verification
 
-See `docs/verification.md` for checks of this Vercel version. The earlier Cloudflare-hosted product passed twelve Gemini checks across seven conversations; its historical evidence is retained separately in `docs/cloudflare-ai-verification.json`. A local Vercel build is not proof of a hosted Turso connection or a published Vercel URL.
+See `docs/verification.md` for local and hosted checks of this Vercel version. The published Vercel app passed nine grouped browser/API checks, including two real Gemini conversations and persistence across a Git-triggered redeployment; evidence is in `docs/vercel-cloud-verification.json`. The earlier Cloudflare-hosted product passed twelve Gemini checks across seven conversations; its historical evidence is retained separately in `docs/cloudflare-ai-verification.json`.
