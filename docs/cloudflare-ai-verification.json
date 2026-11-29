@@ -1,0 +1,551 @@
+{
+  "verifiedOn": "2026-11-30",
+  "timezone": "Asia/Kolkata",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "Hosted Gemini configuration and baseline data",
+      "result": "passed"
+    },
+    {
+      "name": "Grounded campaign diagnosis",
+      "result": "passed"
+    },
+    {
+      "name": "Conversation follow-up retains context",
+      "result": "passed"
+    },
+    {
+      "name": "Live answer uses changed database spend",
+      "result": "passed"
+    },
+    {
+      "name": "Original source spend restored",
+      "result": "passed"
+    },
+    {
+      "name": "Unfamiliar source record lookup with Excel provenance",
+      "result": "passed"
+    },
+    {
+      "name": "Missing demographic data acknowledged",
+      "result": "passed"
+    },
+    {
+      "name": "Pre-event answer avoids future attendance",
+      "result": "passed"
+    },
+    {
+      "name": "Live model proposes task without executing it",
+      "result": "passed"
+    },
+    {
+      "name": "UI confirmation creates exactly one persistent task",
+      "result": "passed",
+      "proposalId": "proposal:fd734d21-d7cd-471c-94d4-c4ee63f0b5d2",
+      "taskId": "task:proposal:fd734d21-d7cd-471c-94d4-c4ee63f0b5d2"
+    },
+    {
+      "name": "Labelled QA task marked completed",
+      "result": "passed"
+    },
+    {
+      "name": "Hosted AI browser flow without browser exceptions",
+      "result": "passed"
+    }
+  ],
+  "conversations": [
+    {
+      "date": "2025-04-20",
+      "question": "Why is Paid Social underperforming? Give its verified visitors and cost per verified visitor. Separate observations from hypotheses. Keep it brief and do not propose a task yet.",
+      "status": 200,
+      "text": "As of the 2025-04-20 snapshot, here is the performance analysis for the **Paid Social** campaign (C02):\n\n### Metrics\n*   **Verified Visitors (Attendees):** 340\n*   **Cost per Verified Visitor (CPVA):** ₹273.53\n\n### Observations\n*   **High Cost:** The CPVA of ₹273.53 is the second-highest among all campaigns, significantly exceeding the overall event average of ₹133.66.\n*   **Low Conversion Efficiency:** While the campaign generated the highest number of clicks (6,867) and form starts (1,145), it suffers from a low show-up rate of 50%, which is the lowest among all active campaigns.\n*   **Funnel Drop-off:** There is a substantial gap between the 680 registrations and 340 actual attendees, indicating that while the campaign successfully drives initial interest, it fails to secure commitment to attend.\n\n### Hypotheses\n*   **Audience Mismatch:** The paid social content may be attracting a broad audience that lacks the specific intent or local proximity required to follow through with physical attendance.\n*   **Lack of Social Proof:** Unlike the College Partnerships (C04) or Student Referrals (C05) campaigns—which leverage peer influence and show-up rates of 85.6% and 78.6% respectively—Paid Social may lack the \"social friction\" or community accountability needed to ensure registered users actually show up.\n*   **Incentive Structure:** The high volume of clicks suggests the creative is effective at capturing attention, but the low show-up rate suggests the value proposition presented in the ads does not align with the actual event experience.",
+      "evidence": []
+    },
+    {
+      "date": "2025-04-20",
+      "question": "Compare it with College Partnerships. Use the same measures and explain the evidence limits. Keep it brief; do not propose tasks yet.",
+      "status": 200,
+      "text": "As of the 2025-04-20 snapshot, here is the comparison between **Paid Social (C02)** and **College Partnerships (C04)**:\n\n### Performance Comparison\n| Metric | Paid Social (C02) | College Partnerships (C04) |\n| :--- | :--- | :--- |\n| **Verified Visitors (Attendees)** | 340 | 385 |\n| **Cost per Verified Visitor (CPVA)** | ₹273.53 | ₹80.52 |\n| **Show-up Rate** | 50.0% | 85.6% |\n\n### Evidence Limits\n*   **Attribution Constraints:** These metrics rely on registration-source attribution. We cannot determine if visitors engaged with multiple campaigns (e.g., clicking a Paid Social ad but registering via a College Partnership link), which may inflate or deflate the perceived effectiveness of individual channels.\n*   **Causal Limitations:** While the data shows a correlation between the \"College Partnerships\" channel and higher show-up rates, the snapshot does not provide survey evidence or qualitative feedback to confirm that the *channel itself* caused the higher attendance.\n*   **Anonymous Reach:** The \"reach\" and \"sessions\" data represent anonymous interactions; we cannot track the specific journey of an individual from a Paid Social click to a College Partnership registration.\n*   **External Factors:** We lack data on external variables—such as specific college locations or club-level dynamics—that might explain why College Partnerships naturally yield higher commitment than Paid Social.",
+      "evidence": []
+    },
+    {
+      "date": "2025-04-20",
+      "question": "Read the current database again using the performance tool. What are the total net marketing spend, Campus Ambassadors net spend, and Campus Ambassadors cost per verified visitor? Keep it brief.",
+      "status": 200,
+      "text": "As of the 2025-04-20 snapshot, here are the requested figures:\n\n*   **Total Net Marketing Spend:** ₹275,000\n*   **Campus Ambassadors Net Spend:** ₹43,000\n*   **Campus Ambassadors Cost per Verified Visitor (CPVA):** ₹110.26",
+      "evidence": [
+        {
+          "tool": "performance",
+          "args": {
+            "date": "2025-04-20"
+          },
+          "result": {
+            "date": "2025-04-20",
+            "timezone": "Asia/Kolkata",
+            "identified": 3625,
+            "registrations": 2800,
+            "confirmed": 2500,
+            "status": {
+              "confirmed": 2500,
+              "cancelled": 183,
+              "waitlisted": 88,
+              "interested": 29
+            },
+            "visitors": 2050,
+            "registeredVisitors": 1925,
+            "walkins": 125,
+            "showup": 0.6875,
+            "spend": 275000,
+            "cpva": 134.14634146341464,
+            "targets": {
+              "effective_at": "2025-03-15T09:00:00",
+              "identified_external_people_goal": 3600,
+              "registration_goal": 3200,
+              "unique_external_visitors_goal": 2200,
+              "marketing_budget_inr": 300000,
+              "target_version": "Attendee revised plan",
+              "_row": 3
+            },
+            "campaigns": [
+              {
+                "campaign_name": "Campus Ambassadors",
+                "channel": "ambassadors",
+                "target_audience": "Students hearing about the event through peer representatives",
+                "objective": "Turn peer conversations into identified interest and completed registrations",
+                "owner_name": "Meera Iyer",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-01-25T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 2,
+                "identified": 600,
+                "registrations": 520,
+                "confirmed": 480,
+                "attendees": 390,
+                "showup": 0.75,
+                "spend": 43000,
+                "cpva": 110.25641025641026,
+                "cpr": 82.6923076923077,
+                "sessions": 3685,
+                "formStarts": 968,
+                "clicks": 4862,
+                "impressions": 136929
+              },
+              {
+                "campaign_name": "Paid Social",
+                "channel": "paid_social",
+                "target_audience": "Students discovering the event through paid social content",
+                "objective": "Acquire new interest and test progression from clicks to registration",
+                "owner_name": "Arjun Verma",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-01T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C02",
+                "owner_id": "T04",
+                "_row": 3,
+                "identified": 960,
+                "registrations": 680,
+                "confirmed": 580,
+                "attendees": 340,
+                "showup": 0.5,
+                "spend": 93000,
+                "cpva": 273.52941176470586,
+                "cpr": 136.76470588235293,
+                "sessions": 5282,
+                "formStarts": 1145,
+                "clicks": 6867,
+                "impressions": 325693
+              },
+              {
+                "campaign_name": "Creator Partners",
+                "channel": "creators",
+                "target_audience": "Students engaging with creator-led event content",
+                "objective": "Move creator-content engagement toward programme exploration and registration",
+                "owner_name": "Nisha Rao",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-10T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C03",
+                "owner_id": "T05",
+                "_row": 4,
+                "identified": 490,
+                "registrations": 350,
+                "confirmed": 290,
+                "attendees": 175,
+                "showup": 0.5,
+                "spend": 59000,
+                "cpva": 337.14285714285717,
+                "cpr": 168.57142857142858,
+                "sessions": 4066,
+                "formStarts": 720,
+                "clicks": 5274,
+                "impressions": 209666
+              },
+              {
+                "campaign_name": "College Partnerships",
+                "channel": "college_partners",
+                "target_audience": "College clubs and groups exploring participation together",
+                "objective": "Help group organizers progress from programme questions to confirmed attendance",
+                "owner_name": "Meera Iyer",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-01-28T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C04",
+                "owner_id": "T03",
+                "_row": 5,
+                "identified": 500,
+                "registrations": 450,
+                "confirmed": 420,
+                "attendees": 385,
+                "showup": 0.8555555555555555,
+                "spend": 31000,
+                "cpva": 80.51948051948052,
+                "cpr": 68.88888888888889,
+                "sessions": 5246,
+                "formStarts": 841,
+                "clicks": 6736,
+                "impressions": 150205
+              },
+              {
+                "campaign_name": "Student Referrals",
+                "channel": "referrals",
+                "target_audience": "Friends invited by already interested students",
+                "objective": "Convert invited friends while tracking registration completion",
+                "owner_name": "Dev Malhotra",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-12T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C05",
+                "owner_id": "T06",
+                "_row": 6,
+                "identified": 410,
+                "registrations": 350,
+                "confirmed": 320,
+                "attendees": 275,
+                "showup": 0.7857142857142857,
+                "spend": 19000,
+                "cpva": 69.0909090909091,
+                "cpr": 54.285714285714285,
+                "sessions": 2575,
+                "formStarts": 679,
+                "clicks": 3453,
+                "impressions": 72438
+              },
+              {
+                "campaign_name": "Organic Search",
+                "channel": "organic",
+                "target_audience": "People actively searching for event information",
+                "objective": "Help information-seeking visitors find details and complete registration",
+                "owner_name": "Arjun Verma",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-01-20T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C06",
+                "owner_id": "T04",
+                "_row": 7,
+                "identified": 290,
+                "registrations": 250,
+                "confirmed": 225,
+                "attendees": 195,
+                "showup": 0.78,
+                "spend": 14000,
+                "cpva": 71.7948717948718,
+                "cpr": 56,
+                "sessions": 1893,
+                "formStarts": 714,
+                "clicks": 2404,
+                "impressions": 68402
+              },
+              {
+                "campaign_name": "Community Groups",
+                "channel": "community",
+                "target_audience": "Members of student interest and community groups",
+                "objective": "Nurture community interest without over-contacting people who opt out",
+                "owner_name": "Nisha Rao",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-15T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C07",
+                "owner_id": "T05",
+                "_row": 8,
+                "identified": 250,
+                "registrations": 200,
+                "confirmed": 185,
+                "attendees": 165,
+                "showup": 0.825,
+                "spend": 16000,
+                "cpva": 96.96969696969697,
+                "cpr": 80,
+                "sessions": 1898,
+                "formStarts": 481,
+                "clicks": 2474,
+                "impressions": 65682
+              }
+            ],
+            "goalProgress": 0.9318181818181818,
+            "gap": 150,
+            "method": "Distinct external people. Attendance requires admitted + verified. Registration-source attribution. Latest eligible full-state version. Source dates are local IST, interpreted at end of day."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2025-04-20",
+      "question": "Use source_query to look up person_id E0010 in the People sheet. Give their person_name and original Excel row.",
+      "status": 200,
+      "text": "For person_id **E0010**:\n\n*   **Person Name:** Pallavi Joshi\n*   **Original Excel Row:** 11",
+      "evidence": [
+        {
+          "tool": "source_query",
+          "args": {
+            "table": "People",
+            "aggregate": "rows",
+            "limit": 15,
+            "date": "2025-04-20"
+          },
+          "result": {
+            "count": 3685,
+            "rows": [
+              {
+                "person_name": "Leena Kapoor",
+                "person_type": "external",
+                "first_seen_at": "2025-02-25T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0001",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 2
+              },
+              {
+                "person_name": "Manav Chandra",
+                "person_type": "external",
+                "first_seen_at": "2025-03-27T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0002",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 3
+              },
+              {
+                "person_name": "Ishita Agarwal",
+                "person_type": "external",
+                "first_seen_at": "2025-02-10T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0003",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 4
+              },
+              {
+                "person_name": "Mahir Kumar",
+                "person_type": "external",
+                "first_seen_at": "2025-03-16T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0004",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 5
+              },
+              {
+                "person_name": "Farhan Garg",
+                "person_type": "external",
+                "first_seen_at": "2025-02-13T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0005",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 6
+              },
+              {
+                "person_name": "Aditi Mehta",
+                "person_type": "external",
+                "first_seen_at": "2025-03-09T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0006",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 7
+              },
+              {
+                "person_name": "Aarav Menon",
+                "person_type": "external",
+                "first_seen_at": "2025-02-10T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0007",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 8
+              },
+              {
+                "person_name": "Yash Mishra",
+                "person_type": "external",
+                "first_seen_at": "2025-03-27T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0008",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 9
+              },
+              {
+                "person_name": "Mihir Iyer",
+                "person_type": "external",
+                "first_seen_at": "2025-03-21T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0009",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 10
+              },
+              {
+                "person_name": "Pallavi Joshi",
+                "person_type": "external",
+                "first_seen_at": "2025-02-03T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0010",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 11
+              },
+              {
+                "person_name": "Harini Batra",
+                "person_type": "external",
+                "first_seen_at": "2025-03-23T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0011",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 12
+              },
+              {
+                "person_name": "Pallavi Sahni",
+                "person_type": "external",
+                "first_seen_at": "2025-03-29T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0012",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 13
+              },
+              {
+                "person_name": "Eesha Thakur",
+                "person_type": "external",
+                "first_seen_at": "2025-02-16T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0013",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 14
+              },
+              {
+                "person_name": "Kiran Yadav",
+                "person_type": "external",
+                "first_seen_at": "2025-01-31T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0014",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 15
+              },
+              {
+                "person_name": "Varun Vyas",
+                "person_type": "external",
+                "first_seen_at": "2025-03-11T09:00:00",
+                "first_touch_source": "campaign",
+                "first_campaign_name": "Campus Ambassadors",
+                "owner_name": "Meera Iyer",
+                "person_id": "E0015",
+                "first_campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 16
+              }
+            ],
+            "table": "People",
+            "date": "2025-04-20",
+            "truncated": true
+          }
+        }
+      ]
+    },
+    {
+      "date": "2025-04-20",
+      "question": "What is the attendee age breakdown? If the source does not contain age, say so rather than estimating. Keep it brief.",
+      "status": 200,
+      "text": "The provided source data does not contain information regarding the age of attendees.",
+      "evidence": []
+    },
+    {
+      "date": "2025-04-11",
+      "question": "For this selected date only, what are actual verified external attendance and cost per verified visitor? Do not use later event outcomes. Keep it brief.",
+      "status": 200,
+      "text": "As of the snapshot date **2025-04-11**, the event has not yet occurred:\n\n*   **Actual Verified External Attendance:** 0\n*   **Cost per Verified Visitor (CPVA):** Undefined (as attendance is 0)",
+      "evidence": []
+    },
+    {
+      "date": "2025-04-20",
+      "question": "Based on the Paid Social comparison, propose exactly one task titled \"[QA] Investigate Paid Social conversion\" for campaign C02, owner QA reviewer, due 2026-12-07. Include the source metrics motivating the investigation. This is a labelled acceptance-test task. Do not execute it before confirmation.",
+      "status": 200,
+      "text": "I have drafted the following task for your review:\n\n**Task:** [QA] Investigate Paid Social conversion\n**Campaign ID:** C02\n**Owner:** QA reviewer\n**Due Date:** 2026-12-07\n**Reason:** The Paid Social campaign (C02) shows a high cost per verified visitor (₹273.53) and a low show-up rate (50%) compared to the event average (₹133.66 CPVA, 68.75% show-up). This investigation aims to identify why high engagement (6,867 clicks) fails to convert into verified attendance.\n\nThis is a pending proposal and requires your explicit confirmation to proceed.",
+      "evidence": [
+        {
+          "tool": "propose_task",
+          "args": {
+            "title": "[QA] Investigate Paid Social conversion",
+            "campaignId": "C02",
+            "owner": "QA reviewer",
+            "due": "2026-12-07",
+            "reason": "The Paid Social campaign (C02) shows a high cost per verified visitor (₹273.53) and a low show-up rate (50%) compared to the event average (₹133.66 CPVA, 68.75% show-up). This investigation aims to identify why high engagement (6,867 clicks) fails to convert into verified attendance."
+          },
+          "result": {
+            "id": "proposal:fd734d21-d7cd-471c-94d4-c4ee63f0b5d2",
+            "status": "pending",
+            "requiresUserConfirmation": true,
+            "title": "[QA] Investigate Paid Social conversion",
+            "campaignId": "C02",
+            "owner": "QA reviewer",
+            "due": "2026-12-07",
+            "reason": "The Paid Social campaign (C02) shows a high cost per verified visitor (₹273.53) and a low show-up rate (50%) compared to the event average (₹133.66 CPVA, 68.75% show-up). This investigation aims to identify why high engagement (6,867 clicks) fails to convert into verified attendance."
+          }
+        }
+      ]
+    }
+  ],
+  "url": "https://campusfest-growth-lab.laceypancake17.chatgpt.site",
+  "sourceCommit": "077a81c586b8a23131e64815811efc3928efab68",
+  "limitations": [
+    "Free-tier availability and quotas depend on the Google API project; no paid fallback.",
+    "Successful live tests are a sample, not a guarantee for every model answer.",
+    "External evaluator access remains owner-managed."
+  ]
+}

@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {snapshot,clean,queryRecords,forecast,defaultPlan,cutoff} from '../lib/analytics.ts';
+const t=JSON.parse(fs.readFileSync(new URL('../data/attendee.json',import.meta.url)));
+test('correct final distinct external visitor population',()=>{const s=snapshot(t,'2025-04-20');assert.equal(s.visitors,2050);assert.equal(s.registeredVisitors,1925);assert.equal(s.walkins,125);assert.equal(s.registrations,2800);assert.equal(s.confirmed,2500);assert.equal(s.showup,1925/2800);});
+test('no future admission leaks into earlier snapshots',()=>assert.equal(snapshot(t,'2025-04-11').visitors,0));
+test('event-day cross-day identity deduplication',()=>{assert.equal(snapshot(t,'2025-04-12').visitors,1430);assert.equal(snapshot(t,'2025-04-13').visitors,2050);});
+test('targets change on effective date, not before',()=>{assert.equal(snapshot(t,'2025-03-14').targets.unique_external_visitors_goal,1800);assert.equal(snapshot(t,'2025-03-15').targets.unique_external_visitors_goal,2200);});
+test('credits post only on eligible date',()=>{assert.equal(snapshot(t,'2025-04-13').spend,276500);assert.equal(snapshot(t,'2025-04-20').spend,274000);});
+test('deduplication is stable-ID based',()=>{assert.equal(clean(t,'Check-ins','2025-04-20').length,3370);const copy=structuredClone(t);copy['Check-ins'].push({...copy['Check-ins'][0]});assert.equal(snapshot(copy,'2025-04-20').visitors,2050);});
+test('future performance is unavailable rather than zero acquisition cost',()=>assert.equal(snapshot(t,'2025-02-28').cpva,null));
+test('campaign arithmetic and attribution reconcile',()=>{const s=snapshot(t,'2025-04-20'),c=s.campaigns.find(c=>c.campaign_id==='C04');assert.equal(c.attendees,385);assert.equal(c.cpva,31000/385);assert.equal(s.campaigns.reduce((n,c)=>n+c.attendees,0),1925);});
+test('spend mutation recalculates metrics',()=>{const copy=structuredClone(t);const r=copy['Daily Marketing'].find(r=>r.activity_id==='AD-C01-0125');r.marketing_spend_inr+=1000;assert.equal(snapshot(copy,'2025-04-20').spend,275000);});
+test('unknown data is unavailable, no invented demographic fields',()=>assert.throws(()=>queryRecords(t,{table:'People',field:'age',value:'20'},'2025-04-20')));
+test('source queries expose original Excel row',()=>{const r=queryRecords(t,{table:'People',field:'person_id',value:'E0010'},'2025-04-20');assert.equal(r.rows[0]._row,11);assert.equal(r.rows[0].person_name,'Pallavi Joshi');});
+test('planning assumptions reconcile and capacity caps',()=>{const f=forecast(defaultPlan);assert.equal(f.base,3000);assert.equal(f.stretch,3600);assert.equal(f.downside,2456);assert.equal(f.allocated,260000);assert.equal(f.unallocated,0);assert.equal(forecast({...defaultPlan,capacity:2500}).stretch,2500);});
+test('invalid date is rejected',()=>{assert.throws(()=>cutoff('2026-01-01'));assert.throws(()=>cutoff('2025-02-31'));});

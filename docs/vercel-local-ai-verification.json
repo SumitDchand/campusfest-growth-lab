@@ -1,0 +1,270 @@
+{
+  "status": "passed",
+  "runtime": "Next.js Node server",
+  "database": "local libSQL file",
+  "checks": [
+    {
+      "name": "Real Gemini performance tool matches current database calculations",
+      "result": "passed"
+    },
+    {
+      "name": "Model proposes a task without executing it",
+      "result": "passed"
+    },
+    {
+      "name": "Follow-up acknowledges missing demographic data",
+      "result": "passed"
+    },
+    {
+      "name": "Explicit confirmation persists exactly one task; duplicate rejected; QA task completed",
+      "result": "passed"
+    }
+  ],
+  "conversations": [
+    {
+      "message": "Use performance for 2025-04-20 to compare Paid Social and College Partnerships by verified visitors and cost per visitor. Then use propose_task to draft one task: title \"[QA] Review paid-social conversion\", campaign C02, owner QA reviewer, due 2026-12-07. Do not execute it. Keep the answer concise.",
+      "text": "As of 2025-04-20, here is the comparison between Paid Social (C02) and College Partnerships (C04):\n\n*   **Paid Social:** 340 verified visitors at a cost per visitor (CPVA) of ₹273.53.\n*   **College Partnerships:** 385 verified visitors at a CPVA of ₹80.52.\n\nCollege Partnerships delivered more verified visitors at a significantly lower cost per visitor compared to Paid Social.\n\nI have drafted the requested task for review:\n\n*   **Task:** [QA] Review paid-social conversion\n*   **Campaign:** C02\n*   **Owner:** QA reviewer\n*   **Due:** 2026-12-07\n*   **Status:** Pending (requires confirmation)",
+      "evidence": [
+        {
+          "tool": "performance",
+          "args": {
+            "date": "2025-04-20"
+          },
+          "result": {
+            "date": "2025-04-20",
+            "timezone": "Asia/Kolkata",
+            "identified": 3625,
+            "registrations": 2800,
+            "confirmed": 2500,
+            "status": {
+              "confirmed": 2500,
+              "cancelled": 183,
+              "waitlisted": 88,
+              "interested": 29
+            },
+            "visitors": 2050,
+            "registeredVisitors": 1925,
+            "walkins": 125,
+            "showup": 0.6875,
+            "spend": 274000,
+            "cpva": 133.65853658536585,
+            "targets": {
+              "effective_at": "2025-03-15T09:00:00",
+              "identified_external_people_goal": 3600,
+              "registration_goal": 3200,
+              "unique_external_visitors_goal": 2200,
+              "marketing_budget_inr": 300000,
+              "target_version": "Attendee revised plan",
+              "_row": 3
+            },
+            "campaigns": [
+              {
+                "campaign_name": "Campus Ambassadors",
+                "channel": "ambassadors",
+                "target_audience": "Students hearing about the event through peer representatives",
+                "objective": "Turn peer conversations into identified interest and completed registrations",
+                "owner_name": "Meera Iyer",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-01-25T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C01",
+                "owner_id": "T03",
+                "_row": 2,
+                "identified": 600,
+                "registrations": 520,
+                "confirmed": 480,
+                "attendees": 390,
+                "showup": 0.75,
+                "spend": 42000,
+                "cpva": 107.6923076923077,
+                "cpr": 80.76923076923077,
+                "sessions": 3685,
+                "formStarts": 968,
+                "clicks": 4862,
+                "impressions": 136929
+              },
+              {
+                "campaign_name": "Paid Social",
+                "channel": "paid_social",
+                "target_audience": "Students discovering the event through paid social content",
+                "objective": "Acquire new interest and test progression from clicks to registration",
+                "owner_name": "Arjun Verma",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-01T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C02",
+                "owner_id": "T04",
+                "_row": 3,
+                "identified": 960,
+                "registrations": 680,
+                "confirmed": 580,
+                "attendees": 340,
+                "showup": 0.5,
+                "spend": 93000,
+                "cpva": 273.52941176470586,
+                "cpr": 136.76470588235293,
+                "sessions": 5282,
+                "formStarts": 1145,
+                "clicks": 6867,
+                "impressions": 325693
+              },
+              {
+                "campaign_name": "Creator Partners",
+                "channel": "creators",
+                "target_audience": "Students engaging with creator-led event content",
+                "objective": "Move creator-content engagement toward programme exploration and registration",
+                "owner_name": "Nisha Rao",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-10T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C03",
+                "owner_id": "T05",
+                "_row": 4,
+                "identified": 490,
+                "registrations": 350,
+                "confirmed": 290,
+                "attendees": 175,
+                "showup": 0.5,
+                "spend": 59000,
+                "cpva": 337.14285714285717,
+                "cpr": 168.57142857142858,
+                "sessions": 4066,
+                "formStarts": 720,
+                "clicks": 5274,
+                "impressions": 209666
+              },
+              {
+                "campaign_name": "College Partnerships",
+                "channel": "college_partners",
+                "target_audience": "College clubs and groups exploring participation together",
+                "objective": "Help group organizers progress from programme questions to confirmed attendance",
+                "owner_name": "Meera Iyer",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-01-28T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C04",
+                "owner_id": "T03",
+                "_row": 5,
+                "identified": 500,
+                "registrations": 450,
+                "confirmed": 420,
+                "attendees": 385,
+                "showup": 0.8555555555555555,
+                "spend": 31000,
+                "cpva": 80.51948051948052,
+                "cpr": 68.88888888888889,
+                "sessions": 5246,
+                "formStarts": 841,
+                "clicks": 6736,
+                "impressions": 150205
+              },
+              {
+                "campaign_name": "Student Referrals",
+                "channel": "referrals",
+                "target_audience": "Friends invited by already interested students",
+                "objective": "Convert invited friends while tracking registration completion",
+                "owner_name": "Dev Malhotra",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-12T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C05",
+                "owner_id": "T06",
+                "_row": 6,
+                "identified": 410,
+                "registrations": 350,
+                "confirmed": 320,
+                "attendees": 275,
+                "showup": 0.7857142857142857,
+                "spend": 19000,
+                "cpva": 69.0909090909091,
+                "cpr": 54.285714285714285,
+                "sessions": 2575,
+                "formStarts": 679,
+                "clicks": 3453,
+                "impressions": 72438
+              },
+              {
+                "campaign_name": "Organic Search",
+                "channel": "organic",
+                "target_audience": "People actively searching for event information",
+                "objective": "Help information-seeking visitors find details and complete registration",
+                "owner_name": "Arjun Verma",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-01-20T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C06",
+                "owner_id": "T04",
+                "_row": 7,
+                "identified": 290,
+                "registrations": 250,
+                "confirmed": 225,
+                "attendees": 195,
+                "showup": 0.78,
+                "spend": 14000,
+                "cpva": 71.7948717948718,
+                "cpr": 56,
+                "sessions": 1893,
+                "formStarts": 714,
+                "clicks": 2404,
+                "impressions": 68402
+              },
+              {
+                "campaign_name": "Community Groups",
+                "channel": "community",
+                "target_audience": "Members of student interest and community groups",
+                "objective": "Nurture community interest without over-contacting people who opt out",
+                "owner_name": "Nisha Rao",
+                "created_at": "2025-01-15T09:00:00",
+                "planned_start_at": "2025-02-15T09:00:00",
+                "planned_end_at": "2025-04-13T20:00:00",
+                "campaign_id": "C07",
+                "owner_id": "T05",
+                "_row": 8,
+                "identified": 250,
+                "registrations": 200,
+                "confirmed": 185,
+                "attendees": 165,
+                "showup": 0.825,
+                "spend": 16000,
+                "cpva": 96.96969696969697,
+                "cpr": 80,
+                "sessions": 1898,
+                "formStarts": 481,
+                "clicks": 2474,
+                "impressions": 65682
+              }
+            ],
+            "goalProgress": 0.9318181818181818,
+            "gap": 150,
+            "method": "Distinct external people. Attendance requires admitted + verified. Registration-source attribution. Latest eligible full-state version. Source dates are local IST, interpreted at end of day."
+          }
+        },
+        {
+          "tool": "propose_task",
+          "args": {
+            "title": "[QA] Review paid-social conversion",
+            "campaignId": "C02",
+            "owner": "QA reviewer",
+            "due": "2026-12-07",
+            "reason": "Review conversion performance for Paid Social campaign."
+          },
+          "result": {
+            "id": "proposal:b57f8450-495a-40e8-a56e-804f80a13fe7",
+            "status": "pending",
+            "requiresUserConfirmation": true,
+            "title": "[QA] Review paid-social conversion",
+            "campaignId": "C02",
+            "owner": "QA reviewer",
+            "due": "2026-12-07",
+            "reason": "Review conversion performance for Paid Social campaign."
+          }
+        }
+      ]
+    },
+    {
+      "message": "For those same two campaigns, what are the average ages? Only use fields actually present in the source and explain any limitation.",
+      "text": "I cannot provide the average ages for these campaigns.\n\n**Limitation:** The available data schemas (including `People`, `Registrations`, `Check-ins`, and `Daily Marketing`) do not contain age or demographic information. As per my instructions, I cannot invent or assume this data.",
+      "evidence": []
+    }
+  ]
+}
