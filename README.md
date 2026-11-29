@@ -4,7 +4,7 @@ RISA Growth APM assignment, **Challenge A: Attendee Growth**. Prepared by **Sumi
 
 **Live application:** https://campusfest-growth-lab.vercel.app · **Source:** https://github.com/SumitDchand/campusfest-growth-lab
 
-Reviewer username: **reviewer**. The password is shared privately. The GitHub repository is private; evaluators need repository access separately. Hosted verification completed on 30 November 2026; results and real Gemini responses are recorded in [the verification report](docs/verification.md).
+Reviewer username: **reviewer**. The password is shared privately. The GitHub repository is public; evaluators can browse the source without an invitation. Hosted verification completed on 30 November 2026; results and real Gemini responses are recorded in [the verification report](docs/verification.md).
 
 This repository is the **GitHub / Vercel version**: standard Next.js, a persistent Turso database, and a Gemini analyst using current application data. The original Cloudflare/Sites checkout is separate.
 

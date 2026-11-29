@@ -28,7 +28,7 @@ The default Turbopack compiler could not start its internal CSS worker port unde
 
 ## Hosted publication verification
 
-Published at https://campusfest-growth-lab.vercel.app from the private repository https://github.com/SumitDchand/campusfest-growth-lab. The patched application commit is `94c5dbe46095abf80698f36e13d5b87f551350cf`; GitHub Actions passed and its push automatically produced Vercel deployment `dpl_E42SoSkxaQBe33Mug3dyqKNBw6L1`. Vercel uses the Hobby plan and a real Turso Starter database in Mumbai, connected to Production. No paid plan was enabled.
+Published at https://campusfest-growth-lab.vercel.app from the public repository https://github.com/SumitDchand/campusfest-growth-lab. Public repository visibility was confirmed through GitHub on 30 November 2026. The patched application commit is `94c5dbe46095abf80698f36e13d5b87f551350cf`; GitHub Actions passed and its push automatically produced Vercel deployment `dpl_E42SoSkxaQBe33Mug3dyqKNBw6L1`. Vercel uses the Hobby plan and a real Turso Starter database in Mumbai, connected to Production. No paid plan was enabled.
 
 Nine grouped checks passed against the deployed URL, with Chrome on desktop and a 390px mobile viewport. Recorded evidence and two real Gemini responses are in [vercel-cloud-verification.json](vercel-cloud-verification.json):
 
